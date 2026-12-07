@@ -1,0 +1,322 @@
+---
+import { BUSINESS_INFO } from '../config/business';
+import { SERVICE_TYPE_OPTIONS } from '../utils/gmailCompose';
+import Icon from './Icon.astro';
+
+const inputClasses =
+  'w-full min-h-[44px] px-3.5 py-2.5 rounded-[var(--radius-control)] border border-[var(--color-slate-500)] bg-white text-[var(--color-slate-900)] text-base placeholder:text-[var(--color-slate-500)]';
+const labelClasses = 'block text-sm font-semibold text-[var(--color-navy-900)] mb-1.5';
+const errorTextClasses = 'hidden mt-1.5 text-sm font-medium text-[var(--color-error-text)]';
+---
+
+<div class="bg-white border border-[var(--color-slate-200)] rounded-[var(--radius-card)] p-6 sm:p-8 shadow-[var(--shadow-sm)]">
+  <div class="space-y-2 mb-6">
+    <h2 class="text-[length:var(--text-h2)] font-bold m-0 text-[var(--color-navy-900)]">
+      {BUSINESS_INFO.estimateCtaLabel}
+    </h2>
+    <p class="text-sm sm:text-base text-[var(--color-slate-600)] m-0">
+      Complete this form to prepare a formatted email draft in Gmail (or your default email app). Fields marked with <span class="text-[var(--color-red-600)] font-bold">*</span> are required.
+    </p>
+  </div>
+
+  {!BUSINESS_INFO.contactEmailConfigured && (
+    <div
+      id="unconfigured-email-banner"
+      role="note"
+      class="mb-6 rounded-[var(--radius-control)] border border-amber-300 bg-[var(--color-warning-bg)] p-4 text-sm text-[var(--color-warning-text)]"
+    >
+      <p class="m-0 font-semibold">Online Email Destination Pending Owner Setup</p>
+      <p class="m-0 mt-1">
+        The business recipient email address has not been configured yet, so this form cannot deliver messages online until the owner sets <code>PUBLIC_CONTACT_EMAIL</code>. For immediate assistance, please call
+        <a href={BUSINESS_INFO.phoneHref} class="font-bold underline text-[var(--color-warning-text)]">{BUSINESS_INFO.phoneDisplay}</a>.
+      </p>
+    </div>
+  )}
+
+  <!-- Accessible validation error summary -->
+  <div
+    id="form-error-summary"
+    role="alert"
+    aria-live="assertive"
+    class="hidden mb-6 rounded-[var(--radius-control)] border border-red-300 bg-[var(--color-error-bg)] p-4 text-[var(--color-error-text)]"
+  >
+    <p class="m-0 font-bold text-sm sm:text-base">Please correct the highlighted fields below:</p>
+    <ul id="form-error-list" class="mt-2 mb-0 pl-5 space-y-1 text-sm"></ul>
+  </div>
+
+  <form
+    id="estimate-request-form"
+    novalidate
+    data-contact-email={BUSINESS_INFO.contactEmail}
+    data-email-configured={String(BUSINESS_INFO.contactEmailConfigured)}
+    data-phone-display={BUSINESS_INFO.phoneDisplay}
+    class="space-y-5"
+  >
+    <!-- Honeypot trap -->
+    <div class="sr-only" aria-hidden="true">
+      <label for="field-companyWebsite">Company Website (leave blank)</label>
+      <input
+        id="field-companyWebsite"
+        name="companyWebsite"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div>
+        <label for="field-fullName" class={labelClasses}>
+          Full Name <span class="text-[var(--color-red-600)]" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="field-fullName"
+          name="fullName"
+          type="text"
+          required
+          aria-required="true"
+          aria-describedby="error-fullName"
+          autocomplete="name"
+          placeholder="Jordan Smith"
+          class={inputClasses}
+        />
+        <p id="error-fullName" class={errorTextClasses}></p>
+      </div>
+
+      <div>
+        <label for="field-phone" class={labelClasses}>
+          Phone Number <span class="text-[var(--color-red-600)]" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="field-phone"
+          name="phone"
+          type="tel"
+          required
+          aria-required="true"
+          aria-describedby="error-phone"
+          autocomplete="tel"
+          placeholder="(414) 555-0199"
+          class={inputClasses}
+        />
+        <p id="error-phone" class={errorTextClasses}></p>
+      </div>
+    </div>
+
+    <div>
+      <label for="field-email" class={labelClasses}>
+        Email Address <span class="text-[var(--color-red-600)]" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="field-email"
+        name="email"
+        type="email"
+        required
+        aria-required="true"
+        aria-describedby="error-email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        class={inputClasses}
+      />
+      <p id="error-email" class={errorTextClasses}></p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <fieldset class="border-0 p-0 m-0">
+        <legend class={labelClasses}>
+          Property Type <span class="text-[var(--color-red-600)]" aria-hidden="true">*</span>
+        </legend>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <label class="flex items-center gap-2 min-h-[44px] px-3 rounded-[var(--radius-control)] border border-[var(--color-slate-500)] cursor-pointer text-sm font-medium text-[var(--color-slate-900)]">
+            <input type="radio" name="propertyType" value="Residential" checked class="w-4 h-4 accent-[var(--color-navy-900)]" />
+            <span>Residential</span>
+          </label>
+          <label class="flex items-center gap-2 min-h-[44px] px-3 rounded-[var(--radius-control)] border border-[var(--color-slate-500)] cursor-pointer text-sm font-medium text-[var(--color-slate-900)]">
+            <input type="radio" name="propertyType" value="Commercial" class="w-4 h-4 accent-[var(--color-navy-900)]" />
+            <span>Commercial</span>
+          </label>
+        </div>
+        <p id="error-propertyType" class={errorTextClasses}></p>
+      </fieldset>
+
+      <fieldset class="border-0 p-0 m-0">
+        <legend class={labelClasses}>
+          Preferred Contact Method <span class="text-[var(--color-red-600)]" aria-hidden="true">*</span>
+        </legend>
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <label class="flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-[var(--radius-control)] border border-[var(--color-slate-500)] cursor-pointer text-sm font-medium text-[var(--color-slate-900)]">
+            <input type="radio" name="preferredContact" value="Phone" checked class="w-4 h-4 accent-[var(--color-navy-900)]" />
+            <span>Phone</span>
+          </label>
+          <label class="flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-[var(--radius-control)] border border-[var(--color-slate-500)] cursor-pointer text-sm font-medium text-[var(--color-slate-900)]">
+            <input type="radio" name="preferredContact" value="Email" class="w-4 h-4 accent-[var(--color-navy-900)]" />
+            <span>Email</span>
+          </label>
+          <label class="flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-[var(--radius-control)] border border-[var(--color-slate-500)] cursor-pointer text-sm font-medium text-[var(--color-slate-900)]">
+            <input type="radio" name="preferredContact" value="Either" class="w-4 h-4 accent-[var(--color-navy-900)]" />
+            <span>Either</span>
+          </label>
+        </div>
+        <p id="error-preferredContact" class={errorTextClasses}></p>
+      </fieldset>
+    </div>
+
+    <div>
+      <label for="field-serviceType" class={labelClasses}>
+        Service Requested <span class="text-[var(--color-red-600)]" aria-hidden="true">*</span>
+      </label>
+      <select
+        id="field-serviceType"
+        name="serviceType"
+        required
+        aria-required="true"
+        aria-describedby="error-serviceType"
+        class={inputClasses}
+      >
+        <option value="">Select a service...</option>
+        {SERVICE_TYPE_OPTIONS.map((opt) => (
+          <option value={opt}>{opt}</option>
+        ))}
+      </select>
+      <p id="error-serviceType" class={errorTextClasses}></p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div>
+        <label for="field-preferredTime" class={labelClasses}>
+          Preferred Date / Time <span class="text-[var(--color-slate-600)] font-normal">(Optional)</span>
+        </label>
+        <input
+          id="field-preferredTime"
+          name="preferredTime"
+          type="text"
+          maxlength="100"
+          aria-describedby="error-preferredTime"
+          placeholder="e.g., Weekday morning"
+          class={inputClasses}
+        />
+        <p id="error-preferredTime" class={errorTextClasses}></p>
+      </div>
+
+      <div>
+        <label for="field-serviceAddress" class={labelClasses}>
+          Service Address / City <span class="text-[var(--color-slate-600)] font-normal">(Optional)</span>
+        </label>
+        <input
+          id="field-serviceAddress"
+          name="serviceAddress"
+          type="text"
+          maxlength="160"
+          aria-describedby="error-serviceAddress"
+          autocomplete="street-address"
+          placeholder="Street address or community in Milwaukee area"
+          class={inputClasses}
+        />
+        <p id="error-serviceAddress" class={errorTextClasses}></p>
+      </div>
+    </div>
+
+    <div>
+      <label for="field-message" class={labelClasses}>
+        Project or Issue Details <span class="text-[var(--color-red-600)]" aria-hidden="true">*</span>
+      </label>
+      <textarea
+        id="field-message"
+        name="message"
+        rows="4"
+        required
+        aria-required="true"
+        aria-describedby="error-message hint-message"
+        maxlength="800"
+        placeholder="Tell us about your heating or cooling issue, equipment type, or replacement goals..."
+        class={inputClasses}
+      ></textarea>
+      <p id="hint-message" class="mt-1 text-xs text-[var(--color-slate-600)] m-0">
+        Please avoid sharing sensitive personal or financial information (max 800 characters).
+      </p>
+      <p id="error-message" class={errorTextClasses}></p>
+    </div>
+
+    <div class="pt-2 space-y-3">
+      <button
+        type="submit"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-[var(--radius-control)] bg-[var(--color-red-600)] hover:bg-[var(--color-red-700)] text-white font-semibold text-base shadow-[var(--shadow-sm)] cursor-pointer transition-colors duration-150"
+      >
+        <span>Prepare Estimate Email in Gmail</span>
+        <Icon name="arrow-right" size={18} />
+      </button>
+      <p class="m-0 text-xs text-[var(--color-slate-600)]">
+        Submitting opens a prefilled Gmail compose window on your device. You must press <strong>Send</strong> inside Gmail (or your email app) to deliver the message; this site does not store or send form entries on a server.
+      </p>
+    </div>
+  </form>
+
+  <!-- Post-submit Gmail handoff / fallback panel -->
+  <div
+    id="estimate-handoff-panel"
+    role="status"
+    aria-live="polite"
+    tabindex="-1"
+    hidden
+    class="mt-6 rounded-[var(--radius-card)] border border-emerald-300 bg-[var(--color-success-bg)] p-5 sm:p-6 text-[var(--color-success-text)] space-y-4"
+  >
+    <div class="space-y-1.5">
+      <h3 id="handoff-heading" class="text-lg font-bold m-0 text-[var(--color-success-text)]">
+        Gmail Compose Ready
+      </h3>
+      <p id="handoff-description" class="text-sm sm:text-base m-0 text-slate-800"></p>
+      <p id="handoff-popup-note" hidden class="text-sm font-semibold m-0 text-[var(--color-warning-text)]">
+        Your browser blocked the automatic popup window. Use the direct Gmail link or default email app button below.
+      </p>
+      <p id="handoff-truncated-note" hidden class="text-xs font-medium m-0 text-[var(--color-warning-text)]">
+        Note: A long message was shortened inside the Gmail URL to stay within browser limits. You can copy the full text below.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-2.5">
+      <a
+        id="handoff-gmail-link"
+        href="#estimate-request-form"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+        class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-[var(--radius-control)] bg-[var(--color-navy-900)] hover:bg-[var(--color-navy-800)] text-white text-sm font-semibold no-underline"
+      >
+        Open Gmail Compose
+      </a>
+      <a
+        id="handoff-mailto-link"
+        href="#estimate-request-form"
+        hidden
+        class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-[var(--radius-control)] bg-white border border-[var(--color-navy-900)] text-[var(--color-navy-900)] hover:bg-[var(--color-ice-50)] text-sm font-semibold no-underline"
+      >
+        Open Default Email App (mailto)
+      </a>
+      <button
+        id="handoff-copy-btn"
+        type="button"
+        class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-[var(--radius-control)] bg-white border border-[var(--color-slate-500)] text-[var(--color-slate-900)] hover:bg-slate-50 text-sm font-semibold cursor-pointer"
+      >
+        Copy Formatted Request
+      </button>
+      <button
+        id="handoff-edit-btn"
+        type="button"
+        class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-[var(--radius-control)] text-sm font-semibold text-[var(--color-navy-900)] underline cursor-pointer bg-transparent border-0"
+      >
+        Edit Details
+      </button>
+    </div>
+
+    <p id="handoff-copy-feedback" class="text-xs font-semibold m-0 text-[var(--color-success-text)]" aria-live="polite"></p>
+
+    <details class="text-xs text-slate-800">
+      <summary class="font-semibold cursor-pointer">View prepared email text</summary>
+      <pre id="handoff-preview-text" class="mt-2 p-3 rounded bg-white border border-slate-200 whitespace-pre-wrap break-words font-mono text-xs m-0"></pre>
+    </details>
+  </div>
+</div>
+
+<script>
+  import { initEstimateForm } from '../scripts/estimateForm';
+  initEstimateForm();
+</script>

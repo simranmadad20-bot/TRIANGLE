@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import commercialImage from '../assets/images/service-commercial.jpg';
+import heroTechImage from '../assets/images/hero-hvac-tech.jpg';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { BUSINESS_INFO } from '../config/business';
+import { SERVICE_CATEGORIES } from '../data/services';
+
+const seoTitle = 'Commercial HVAC Services in Milwaukee, WI | Triangle Heating & Cooling';
+const seoDescription =
+  'Commercial heating installation, commercial air conditioning installation, HVAC troubleshooting, system upgrades, and maintenance for offices, retail, and commercial buildings in Milwaukee, WI.';
+
+const commercial = SERVICE_CATEGORIES.find((c) => c.id === 'commercial');
+const additional = SERVICE_CATEGORIES.find((c) => c.id === 'additional');
+---
+
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath="/commercial">
+  <PageHero
+    eyebrow="For Businesses &amp; Property Managers"
+    title="Commercial HVAC Services in Milwaukee, WI"
+    description="Heating, air conditioning, system replacement, troubleshooting, and maintenance solutions for offices, retail spaces, and commercial buildings."
+    estimateHref="/contact?property=commercial"
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Commercial HVAC' },
+    ]}
+  />
+
+  <!-- Commercial Overview -->
+  <section class="section-pad bg-white" aria-labelledby="comm-overview-heading">
+    <div class="container-page">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <h2 id="comm-overview-heading" class="text-[length:var(--text-h2)] font-bold m-0">
+            Dependable Climate Control for Commercial Spaces
+          </h2>
+          <p class="text-[var(--color-slate-600)] m-0 max-w-prose">
+            Consistent indoor temperatures and ventilation matter for employees, tenants, and customers. Triangle Heating &amp; Cooling works with local businesses in Milwaukee and nearby communities on commercial HVAC installation, repair, upgrades, and ongoing maintenance.
+          </p>
+          {commercial && (
+            <ul class="list-none p-0 m-0 space-y-2.5 pt-1">
+              {commercial.offerings.map((item) => (
+                <li class="flex items-start gap-2.5 text-[var(--color-slate-900)] font-medium">
+                  <Icon name="check-circle" size={18} class="mt-0.5 text-[var(--color-red-600)]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div class="pt-3 flex flex-wrap gap-3">
+            <Button href="/contact?property=commercial" variant="secondary" size="md">
+              <span>{BUSINESS_INFO.estimateCtaLabel}</span>
+            </Button>
+            <Button href="/services" variant="outline" size="md">
+              <span>View All Services</span>
+              <Icon name="arrow-right" size={16} />
+            </Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-[var(--radius-card)] overflow-hidden border border-[var(--color-slate-200)] shadow-[var(--shadow-sm)] bg-[var(--color-ice-100)]">
+            <Image
+              src={commercialImage}
+              alt="Commercial rooftop packaged HVAC units installed on a commercial building"
+              widths={[480, 768]}
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              loading="lazy"
+              class="w-full h-auto aspect-[4/3] object-cover block"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commercial Building Types & Supporting Systems -->
+  <section class="section-pad bg-[var(--color-ice-50)] border-t border-[var(--color-ice-200)]" aria-labelledby="comm-support-heading">
+    <div class="container-page">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-[var(--radius-card)] overflow-hidden border border-[var(--color-slate-200)] shadow-[var(--shadow-sm)] bg-white">
+            <Image
+              src={heroTechImage}
+              alt="HVAC technician performing diagnostic pressure checks on cooling equipment"
+              widths={[480, 720]}
+              sizes="(max-width: 1023px) 100vw, 42vw"
+              loading="lazy"
+              class="w-full h-auto aspect-[4/3] object-cover block"
+            />
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-5">
+          <h2 id="comm-support-heading" class="text-[length:var(--text-h2)] font-bold m-0">
+            Buildings &amp; Systems We Support
+          </h2>
+          <p class="text-[var(--color-slate-600)] m-0 max-w-prose">
+            We provide commercial HVAC installation, replacement, diagnostics, and maintenance tailored to offices, retail locations, and other commercial buildings in our Milwaukee-area service territory.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white border border-[var(--color-slate-200)] rounded-[var(--radius-card)] p-5">
+              <div class="inline-flex items-center gap-2 font-bold text-[var(--color-navy-900)] mb-2">
+                <Icon name="building" size={18} class="text-[var(--color-red-600)]" />
+                <span>Commercial Properties</span>
+              </div>
+              <ul class="list-none p-0 m-0 space-y-1.5 text-sm text-[var(--color-slate-700)]">
+                <li>Office buildings &amp; workspaces</li>
+                <li>Retail storefronts</li>
+                <li>Other commercial buildings</li>
+              </ul>
+            </div>
+
+            {additional && (
+              <div class="bg-white border border-[var(--color-slate-200)] rounded-[var(--radius-card)] p-5">
+                <div class="inline-flex items-center gap-2 font-bold text-[var(--color-navy-900)] mb-2">
+                  <Icon name="sliders" size={18} class="text-[var(--color-ice-600)]" />
+                  <span>Related Building Systems</span>
+                </div>
+                <ul class="list-none p-0 m-0 space-y-1.5 text-sm text-[var(--color-slate-700)]">
+                  {additional.offerings.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner
+    heading="Discuss Commercial HVAC Needs for Your Building"
+    body="Call 414-336-2300 or send an estimate request with details about your commercial property."
+    estimateHref="/contact?property=commercial"
+  />
+</BaseLayout>

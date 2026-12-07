@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceAreaList from '../components/ServiceAreaList.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { BUSINESS_INFO } from '../config/business';
+
+const seoTitle = 'HVAC Service Areas in Milwaukee, WI & Nearby | Triangle Heating & Cooling';
+const seoDescription =
+  'Triangle Heating & Cooling serves Milwaukee, WI and 19 surrounding communities including Oak Creek, South Milwaukee, Cudahy, Wauwatosa, Brookfield, West Allis, and Waukesha.';
+---
+
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath="/service-areas">
+  <PageHero
+    eyebrow="Local Coverage"
+    title="Milwaukee &amp; Nearby Service Areas"
+    description={`Based at ${BUSINESS_INFO.address.formatted}, Triangle Heating & Cooling provides residential and commercial HVAC services across Milwaukee and neighboring communities.`}
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Service Areas' },
+    ]}
+  />
+
+  <section class="section-pad bg-white" aria-labelledby="coverage-list-heading">
+    <div class="container-page space-y-8">
+      <div class="max-w-3xl space-y-3">
+        <h2 id="coverage-list-heading" class="text-[length:var(--text-h2)] font-bold m-0">
+          Communities We Serve
+        </h2>
+        <p class="text-[var(--color-slate-600)] m-0 max-w-prose">
+          Our technicians provide heating installation, furnace repair, central air conditioning service, preventive maintenance, and commercial HVAC solutions across Milwaukee and the surrounding Wisconsin communities listed below.
+        </p>
+      </div>
+
+      <ServiceAreaList showState={true} />
+
+      <div class="bg-[var(--color-ice-50)] border border-[var(--color-ice-200)] rounded-[var(--radius-card)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h3 class="text-[length:var(--text-h3)] font-bold m-0 text-[var(--color-navy-900)]">
+            Local Milwaukee Address &amp; Direct Dispatch Contact
+          </h3>
+          <p class="text-sm sm:text-base text-[var(--color-slate-700)] m-0 flex items-center gap-2">
+            <Icon name="map-pin" size={17} class="text-[var(--color-red-600)]" />
+            <span>{BUSINESS_INFO.address.formatted}, USA</span>
+          </p>
+          <p class="text-sm text-[var(--color-slate-600)] m-0">
+            If your property is in Milwaukee or one of the communities above, call us or prepare an estimate request with your address.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <Button href={BUSINESS_INFO.phoneHref} variant="primary" size="md">
+            <Icon name="phone" size={17} />
+            <span>Call {BUSINESS_INFO.phoneDisplay}</span>
+          </Button>
+          <Button href="/contact" variant="outline" size="md">
+            <span>{BUSINESS_INFO.estimateCtaLabel}</span>
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner />
+</BaseLayout>

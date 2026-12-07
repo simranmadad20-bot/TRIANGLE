@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import heatPumpImage from '../assets/images/service-heatpump-hvac.jpg';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { BUSINESS_INFO } from '../config/business';
+import { WHY_CHOOSE_ITEMS } from '../data/services';
+
+const seoTitle = 'About Triangle Heating & Cooling | Milwaukee, WI HVAC';
+const seoDescription =
+  'Learn about Triangle Heating & Cooling, providing residential and commercial heating, cooling, and HVAC services in Milwaukee, WI, and nearby communities.';
+---
+
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath="/about">
+  <PageHero
+    eyebrow="Local Milwaukee HVAC"
+    title={`About ${BUSINESS_INFO.name}`}
+    description="Providing reliable and professional residential and commercial heating and cooling solutions for homes and businesses in Milwaukee, Wisconsin, and nearby communities."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'About Us' },
+    ]}
+  />
+
+  <section class="section-pad bg-white" aria-labelledby="about-mission-heading">
+    <div class="container-page">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-[var(--radius-card)] overflow-hidden border border-[var(--color-slate-200)] shadow-[var(--shadow-sm)] bg-[var(--color-ice-100)]">
+            <Image
+              src={heatPumpImage}
+              alt="Clean outdoor HVAC condenser installation on a concrete pad"
+              widths={[480, 720]}
+              sizes="(max-width: 1023px) 100vw, 42vw"
+              loading="lazy"
+              class="w-full h-auto aspect-[4/3] object-cover block"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <h2 id="about-mission-heading" class="text-[length:var(--text-h2)] font-bold m-0">
+            Focused on Comfort, Efficiency &amp; Reliability
+          </h2>
+          <p class="text-[length:var(--text-lead)] text-[var(--color-slate-700)] m-0 max-w-prose">
+            At {BUSINESS_INFO.name}, we provide reliable and professional heating and cooling solutions for homes and businesses in Milwaukee, Wisconsin, and nearby communities.
+          </p>
+          <p class="text-[var(--color-slate-600)] m-0 max-w-prose">
+            Our goal is to keep your indoor environment comfortable, efficient, and reliable throughout every season. From heating and furnace care in winter to central air conditioning, ductwork, ventilation, thermostats, and commercial HVAC services, we approach every job with straightforward communication and dependable workmanship.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <Button href="/services" variant="secondary" size="md">
+              <span>Explore Our Services</span>
+              <Icon name="arrow-right" size={16} />
+            </Button>
+            <Button href="/service-areas" variant="outline" size="md">
+              <span>View Service Areas</span>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-[var(--color-ice-50)] border-y border-[var(--color-ice-200)]" aria-labelledby="about-values-heading">
+    <div class="container-page">
+      <div class="max-w-2xl space-y-2 mb-8">
+        <h2 id="about-values-heading" class="text-[length:var(--text-h2)] font-bold m-0">
+          How We Serve Milwaukee Homes &amp; Businesses
+        </h2>
+        <p class="text-[var(--color-slate-600)] m-0">
+          Practical heating and cooling support tailored to Wisconsin’s climate and local property needs.
+        </p>
+      </div>
+
+      <FeatureGrid items={WHY_CHOOSE_ITEMS} />
+    </div>
+  </section>
+
+  <CTABanner />
+</BaseLayout>

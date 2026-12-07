@@ -1,0 +1,178 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import acImage from '../assets/images/service-ac.jpg';
+import commercialImage from '../assets/images/service-commercial.jpg';
+import heroTechImage from '../assets/images/hero-hvac-tech.jpg';
+import heatPumpImage from '../assets/images/service-heatpump-hvac.jpg';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { BUSINESS_INFO } from '../config/business';
+import { SERVICE_CATEGORIES } from '../data/services';
+
+const seoTitle = 'HVAC Services in Milwaukee, WI | Triangle Heating & Cooling';
+const seoDescription =
+  'Explore furnace installation and repair, air conditioning services, preventive HVAC maintenance, diagnostics, commercial HVAC, boilers, heat pumps, ductwork, and indoor air quality in Milwaukee, WI.';
+
+const categoryVisuals: Record<string, { img: ImageMetadata; alt: string; ctaHref: string; ctaLabel: string }> = {
+  heating: {
+    img: heroTechImage,
+    alt: 'HVAC technician checking system pressure gauges during service',
+    ctaHref: '/residential',
+    ctaLabel: 'Explore Residential HVAC',
+  },
+  cooling: {
+    img: acImage,
+    alt: 'Residential outdoor central air conditioning unit installed beside a brick home',
+    ctaHref: '/residential',
+    ctaLabel: 'Residential Cooling Details',
+  },
+  general: {
+    img: heatPumpImage,
+    alt: 'Outdoor HVAC heat pump and condenser system installed neatly on a pad',
+    ctaHref: '/service-areas',
+    ctaLabel: 'Check Service Areas',
+  },
+  commercial: {
+    img: commercialImage,
+    alt: 'Commercial rooftop packaged HVAC units on a commercial building',
+    ctaHref: '/commercial',
+    ctaLabel: 'Explore Commercial HVAC',
+  },
+};
+
+const additionalCategory = SERVICE_CATEGORIES.find((c) => c.id === 'additional');
+const primaryCategories = SERVICE_CATEGORIES.filter((c) => c.id !== 'additional');
+---
+
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath="/services">
+  <PageHero
+    eyebrow="Full-Service HVAC"
+    title="Heating, Cooling &amp; HVAC Services in Milwaukee, WI"
+    description="Reliable installation, repair, replacement, diagnostics, and seasonal maintenance for residential and commercial HVAC equipment."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Our Services' },
+    ]}
+  />
+
+  <!-- Quick Section Jump Links -->
+  <nav aria-label="Service categories" class="bg-white border-b border-[var(--color-slate-200)] py-4">
+    <div class="container-page flex flex-wrap gap-2">
+      {SERVICE_CATEGORIES.map((category) => (
+        <a
+          href={`#${category.id}`}
+          class="inline-flex items-center min-h-[40px] px-3.5 py-1.5 rounded-full bg-[var(--color-ice-50)] border border-[var(--color-ice-200)] text-sm font-semibold text-[var(--color-navy-900)] hover:bg-[var(--color-ice-100)] no-underline"
+        >
+          {category.title}
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <!-- Core Service Categories -->
+  {primaryCategories.map((category, idx) => {
+    const visual = categoryVisuals[category.id];
+    const isAltBg = idx % 2 === 1;
+    return (
+      <section
+        id={category.id}
+        aria-labelledby={`heading-${category.id}`}
+        class={`section-pad scroll-mt-24 ${isAltBg ? 'bg-[var(--color-ice-50)] border-y border-[var(--color-ice-200)]' : 'bg-white'}`}
+      >
+        <div class="container-page">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class={`lg:col-span-6 space-y-4 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+              <h2 id={`heading-${category.id}`} class="text-[length:var(--text-h2)] font-bold m-0">
+                {category.title}
+              </h2>
+              <p class="text-[var(--color-slate-600)] m-0 max-w-prose">
+                {category.summary}
+              </p>
+              <ul class="list-none p-0 m-0 space-y-2.5 pt-1">
+                {category.offerings.map((item) => (
+                  <li class="flex items-start gap-2.5 text-[var(--color-slate-900)] font-medium">
+                    <Icon name="check-circle" size={18} class="mt-0.5 text-[var(--color-red-600)]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="pt-3 flex flex-wrap gap-3">
+                <Button
+                  href={`/contact?property=${category.audience === 'commercial' ? 'commercial' : 'residential'}`}
+                  variant="secondary"
+                  size="md"
+                >
+                  <span>{BUSINESS_INFO.estimateCtaLabel}</span>
+                </Button>
+                <Button href={visual.ctaHref} variant="outline" size="md">
+                  <span>{visual.ctaLabel}</span>
+                  <Icon name="arrow-right" size={16} />
+                </Button>
+              </div>
+            </div>
+
+            <div class={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
+              <div class="rounded-[var(--radius-card)] overflow-hidden border border-[var(--color-slate-200)] shadow-[var(--shadow-sm)] bg-[var(--color-ice-100)]">
+                <Image
+                  src={visual.img}
+                  alt={visual.alt}
+                  widths={[480, 768]}
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  loading="lazy"
+                  class="w-full h-auto aspect-[4/3] object-cover block"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <!-- Additional Equipment & Related Services -->
+  {additionalCategory && (
+    <section
+      id={additionalCategory.id}
+      aria-labelledby={`heading-${additionalCategory.id}`}
+      class="section-pad scroll-mt-24 bg-white"
+    >
+      <div class="container-page">
+        <div class="max-w-2xl space-y-2 mb-8">
+          <h2 id={`heading-${additionalCategory.id}`} class="text-[length:var(--text-h2)] font-bold m-0">
+            {additionalCategory.title}
+          </h2>
+          <p class="text-[var(--color-slate-600)] m-0">
+            {additionalCategory.summary}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {additionalCategory.offerings.map((item) => (
+            <div class="bg-[var(--color-ice-50)] border border-[var(--color-ice-200)] rounded-[var(--radius-card)] p-5 flex items-start gap-3">
+              <div class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white border border-[var(--color-ice-200)] text-[var(--color-navy-900)] shrink-0">
+                <Icon name="sliders" size={18} />
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg font-bold m-0 mb-1 text-[var(--color-navy-900)]">
+                  {item}
+                </h3>
+                <p class="text-sm text-[var(--color-slate-600)] m-0">
+                  Installation, service, and evaluation for {item.toLowerCase()} in Milwaukee-area homes and commercial properties.
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CTABanner
+    heading="Schedule Heating or Cooling Service"
+    body="Speak directly with Triangle Heating & Cooling or prepare an estimate request for your property."
+  />
+</BaseLayout>

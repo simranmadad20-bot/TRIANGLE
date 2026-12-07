@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import Icon from '../components/Icon.astro';
+import { BUSINESS_INFO } from '../config/business';
+
+const seoTitle = 'Contact Triangle Heating & Cooling | Milwaukee, WI HVAC Estimates';
+const seoDescription =
+  'Call Triangle Heating & Cooling at 414-336-2300 or request an HVAC estimate for residential or commercial heating and cooling service in Milwaukee, WI.';
+---
+
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath="/contact">
+  <section class="bg-gradient-to-b from-[var(--color-ice-50)] to-white border-b border-[var(--color-slate-200)] py-10 sm:py-12">
+    <div class="container-page">
+      <Breadcrumb
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Contact Us' },
+        ]}
+      />
+      <div class="max-w-3xl space-y-3">
+        <p class="m-0 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--color-red-600)]">
+          Get in Touch
+        </p>
+        <h1 class="text-[length:var(--text-h1)] font-extrabold leading-[1.15] m-0 text-[var(--color-navy-900)]">
+          Contact {BUSINESS_INFO.name}
+        </h1>
+        <p class="text-[length:var(--text-lead)] text-[var(--color-slate-700)] m-0 max-w-prose">
+          Call us directly for residential or commercial heating and cooling assistance in the Milwaukee area, or complete the estimate form below to prepare your request in Gmail.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-white">
+    <div class="container-page">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Direct Contact Sidebar -->
+        <aside class="lg:col-span-5 space-y-6">
+          <div class="bg-[var(--color-navy-900)] text-white surface-dark rounded-[var(--radius-card)] p-6 sm:p-7 space-y-5 shadow-[var(--shadow-sm)]">
+            <div class="space-y-1.5">
+              <h2 class="text-xl sm:text-2xl font-bold m-0 text-white">
+                Direct Contact Details
+              </h2>
+              <p class="text-sm text-[var(--color-ice-100)] m-0">
+                Fastest way to reach us for heating, cooling, or HVAC service questions.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-[var(--color-ice-200)] font-semibold m-0 mb-1.5">
+                  Phone
+                </p>
+                <a
+                  href={BUSINESS_INFO.phoneHref}
+                  class="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-[var(--radius-control)] bg-[var(--color-red-600)] hover:bg-[var(--color-red-700)] text-white font-bold text-base no-underline"
+                >
+                  <Icon name="phone" size={18} />
+                  <span>Call {BUSINESS_INFO.phoneDisplay}</span>
+                </a>
+              </div>
+
+              <div class="pt-2 border-t border-white/15">
+                <p class="text-xs uppercase tracking-wider text-[var(--color-ice-200)] font-semibold m-0 mb-1">
+                  Address
+                </p>
+                <p class="m-0 flex items-start gap-2 text-sm sm:text-base text-white">
+                  <Icon name="map-pin" size={18} class="mt-0.5 text-[var(--color-ice-300)]" />
+                  <span>
+                    {BUSINESS_INFO.address.street}<br />
+                    {BUSINESS_INFO.address.city}, {BUSINESS_INFO.address.state} {BUSINESS_INFO.address.postalCode}, USA
+                  </span>
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-white/15">
+                <p class="text-xs uppercase tracking-wider text-[var(--color-ice-200)] font-semibold m-0 mb-1">
+                  Scheduling &amp; Hours
+                </p>
+                <p class="m-0 flex items-start gap-2 text-sm text-[var(--color-ice-100)]">
+                  <Icon name="clock" size={17} class="mt-0.5 text-[var(--color-ice-300)]" />
+                  <span>
+                    {BUSINESS_INFO.businessHoursConfigured && BUSINESS_INFO.businessHours
+                      ? BUSINESS_INFO.businessHours
+                      : `Please call ${BUSINESS_INFO.phoneDisplay} for current scheduling availability.`}
+                  </span>
+                </p>
+              </div>
+
+              {BUSINESS_INFO.contactEmailConfigured && (
+                <div class="pt-2 border-t border-white/15">
+                  <p class="text-xs uppercase tracking-wider text-[var(--color-ice-200)] font-semibold m-0 mb-1">
+                    Email
+                  </p>
+                  <a
+                    href={`mailto:${BUSINESS_INFO.contactEmail}`}
+                    class="text-sm sm:text-base text-white underline underline-offset-4 hover:text-[var(--color-ice-200)]"
+                  >
+                    {BUSINESS_INFO.contactEmail}
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div class="bg-[var(--color-ice-50)] border border-[var(--color-ice-200)] rounded-[var(--radius-card)] p-6 space-y-2.5">
+            <h3 class="text-base sm:text-lg font-bold m-0 text-[var(--color-navy-900)]">
+              Service Territory
+            </h3>
+            <p class="text-sm text-[var(--color-slate-600)] m-0">
+              Serving Milwaukee and 19 listed nearby Wisconsin communities for residential and commercial HVAC service.
+            </p>
+            <p class="m-0 pt-1 text-sm">
+              <a href="/service-areas" class="font-semibold text-[var(--color-navy-900)] underline underline-offset-4 hover:text-[var(--color-red-600)]">
+                View all 20 service areas
+              </a>
+              <span class="mx-2 text-[var(--color-slate-500)]">&bull;</span>
+              <a href="/privacy" class="font-semibold text-[var(--color-navy-900)] underline underline-offset-4 hover:text-[var(--color-red-600)]">
+                How form data is handled
+              </a>
+            </p>
+          </div>
+        </aside>
+
+        <!-- Estimate Request Form -->
+        <div class="lg:col-span-7">
+          <EstimateForm />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

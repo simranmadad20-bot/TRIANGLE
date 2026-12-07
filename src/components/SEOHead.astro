@@ -1,0 +1,51 @@
+---
+import { BUSINESS_INFO } from '../config/business';
+import { buildHvacBusinessSchema } from '../utils/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  includeBusinessSchema?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  includeBusinessSchema = true,
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = BUSINESS_INFO.siteUrl
+  ? `${BUSINESS_INFO.siteUrl}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`
+  : undefined;
+
+const businessSchema = includeBusinessSchema ? buildHvacBusinessSchema() : null;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#0F2D52" />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content={BUSINESS_INFO.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+
+{businessSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+)}

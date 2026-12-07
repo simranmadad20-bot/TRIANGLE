@@ -1,0 +1,112 @@
+---
+import { BUSINESS_INFO } from '../config/business';
+import { FOOTER_COMPANY_LINKS, FOOTER_SERVICE_LINKS } from '../data/navigation';
+import BrandLogo from './BrandLogo.astro';
+import Icon from './Icon.astro';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="mt-auto bg-[var(--color-navy-950)] text-white surface-dark">
+  <div class="container-page py-12 lg:py-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+      <!-- Column 1: Brand summary -->
+      <div class="space-y-4">
+        <a href="/" class="inline-block no-underline rounded-md">
+          <BrandLogo variant="dark" />
+        </a>
+        <p class="m-0 text-sm text-[var(--color-ice-100)] leading-relaxed max-w-xs">
+          Reliable residential and commercial heating, ventilation, and air conditioning services in Milwaukee, WI, and nearby communities.
+        </p>
+      </div>
+
+      <!-- Column 2: Services -->
+      <div>
+        <h2 class="text-white text-base font-bold font-[family-name:var(--font-heading)] mb-4">
+          Services
+        </h2>
+        <ul class="list-none p-0 m-0 space-y-2.5">
+          {FOOTER_SERVICE_LINKS.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm text-[var(--color-ice-100)] hover:text-white underline-offset-4 hover:underline"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Column 3: Company & Coverage -->
+      <div>
+        <h2 class="text-white text-base font-bold font-[family-name:var(--font-heading)] mb-4">
+          Company &amp; Coverage
+        </h2>
+        <ul class="list-none p-0 m-0 space-y-2.5">
+          {FOOTER_COMPANY_LINKS.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm text-[var(--color-ice-100)] hover:text-white underline-offset-4 hover:underline"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact Details -->
+      <div>
+        <h2 class="text-white text-base font-bold font-[family-name:var(--font-heading)] mb-4">
+          Contact Us
+        </h2>
+        <ul class="list-none p-0 m-0 space-y-3 text-sm text-[var(--color-ice-100)]">
+          <li>
+            <a
+              href={BUSINESS_INFO.phoneHref}
+              class="inline-flex items-center gap-2 text-white font-semibold hover:text-[var(--color-ice-200)] no-underline"
+            >
+              <Icon name="phone" size={16} class="text-[var(--color-red-600)]" />
+              <span>{BUSINESS_INFO.phoneDisplay}</span>
+            </a>
+          </li>
+          <li class="flex items-start gap-2">
+            <Icon name="map-pin" size={16} class="mt-0.5 text-[var(--color-ice-300)]" />
+            <span>
+              {BUSINESS_INFO.address.street}<br />
+              {BUSINESS_INFO.address.city}, {BUSINESS_INFO.address.state} {BUSINESS_INFO.address.postalCode}
+            </span>
+          </li>
+          {BUSINESS_INFO.businessHoursConfigured && BUSINESS_INFO.businessHours && (
+            <li class="flex items-start gap-2">
+              <Icon name="clock" size={16} class="mt-0.5 text-[var(--color-ice-300)]" />
+              <span>{BUSINESS_INFO.businessHours}</span>
+            </li>
+          )}
+          {BUSINESS_INFO.contactEmailConfigured && (
+            <li>
+              <a
+                href={`mailto:${BUSINESS_INFO.contactEmail}`}
+                class="text-[var(--color-ice-100)] hover:text-white underline-offset-4 hover:underline"
+              >
+                {BUSINESS_INFO.contactEmail}
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[var(--color-ice-200)]">
+      <p class="m-0">
+        &copy; {currentYear} {BUSINESS_INFO.name}. All rights reserved.
+      </p>
+      <p class="m-0">
+        Milwaukee, Wisconsin &bull; Residential &amp; Commercial HVAC
+      </p>
+    </div>
+  </div>
+</footer>

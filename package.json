@@ -1,0 +1,36 @@
+{
+  "name": "triangle-heating-cooling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "verify": "npm run check && npm run lint && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.4.2",
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.7.10",
+    "tailwindcss": "^4.1.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@axe-core/playwright": "^4.10.2",
+    "@eslint/js": "^9.25.1",
+    "@playwright/test": "^1.52.0",
+    "eslint": "^9.25.1",
+    "eslint-plugin-astro": "^1.3.1",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.31.1",
+    "vitest": "^3.1.2"
+  }
+}

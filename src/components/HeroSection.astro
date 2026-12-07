@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import heroTechImage from '../assets/images/hero-hvac-tech.jpg';
+import { BUSINESS_INFO } from '../config/business';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="relative bg-gradient-to-b from-[var(--color-ice-50)] to-white border-b border-[var(--color-slate-200)]">
+  <div class="container-page py-10 sm:py-14 lg:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Copy & Primary Conversion Actions -->
+      <div class="lg:col-span-6 space-y-5">
+        <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--color-ice-100)] text-[var(--color-navy-900)] text-xs sm:text-sm font-semibold m-0">
+          <Icon name="map-pin" size={15} class="text-[var(--color-red-600)]" />
+          <span>Milwaukee, WI &amp; Nearby Communities</span>
+        </p>
+
+        <h1 class="text-[length:var(--text-display)] font-extrabold leading-[1.12] m-0 text-[var(--color-navy-900)]">
+          Reliable Heating &amp; Cooling Services in Milwaukee, WI
+        </h1>
+
+        <p class="text-[length:var(--text-lead)] font-medium text-[var(--color-slate-700)] m-0 max-w-xl">
+          Residential &amp; Commercial HVAC Installation, Repair, and Maintenance
+        </p>
+
+        <p class="text-[var(--color-slate-600)] m-0 max-w-xl">
+          Dependable furnace, air conditioning, boiler, heat pump, ductwork, and indoor comfort service for homes and businesses across the Milwaukee area.
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
+          <Button
+            href={BUSINESS_INFO.phoneHref}
+            variant="primary"
+            size="lg"
+            class="w-full sm:w-auto"
+          >
+            <Icon name="phone" size={19} />
+            <span>Call Now: {BUSINESS_INFO.phoneDisplay}</span>
+          </Button>
+          <Button
+            href="/contact"
+            variant="secondary"
+            size="lg"
+            class="w-full sm:w-auto"
+          >
+            <span>{BUSINESS_INFO.estimateCtaLabel}</span>
+            <Icon name="arrow-right" size={18} />
+          </Button>
+        </div>
+
+        <p class="text-xs sm:text-sm text-[var(--color-slate-600)] m-0 pt-1">
+          Local office: <span class="font-medium text-[var(--color-slate-900)]">{BUSINESS_INFO.address.formatted}</span>
+        </p>
+      </div>
+
+      <!-- Realistic HVAC Visual -->
+      <div class="lg:col-span-6">
+        <div class="relative rounded-[var(--radius-card)] overflow-hidden border border-[var(--color-ice-200)] shadow-[var(--shadow-md)] bg-[var(--color-navy-900)]">
+          <Image
+            src={heroTechImage}
+            alt="HVAC technician using digital pressure gauges to inspect and service cooling equipment"
+            widths={[480, 768, 1120]}
+            sizes="(max-width: 1023px) 100vw, 50vw"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full h-auto aspect-[4/3] object-cover block"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

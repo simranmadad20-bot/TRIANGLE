@@ -1,0 +1,31 @@
+---
+import { SERVICE_AREAS } from '../data/serviceAreas';
+import Icon from './Icon.astro';
+
+interface Props {
+  showState?: boolean;
+}
+
+const { showState = true } = Astro.props;
+---
+
+<ul class="list-none p-0 m-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+  {SERVICE_AREAS.map((area) => (
+    <li
+      class={`px-4 py-3 rounded-[var(--radius-control)] border flex items-center gap-2.5 text-sm sm:text-base font-medium ${
+        area.isPrimary
+          ? 'bg-[var(--color-navy-900)] text-white border-[var(--color-navy-900)]'
+          : 'bg-white text-[var(--color-navy-900)] border-[var(--color-slate-200)] shadow-[var(--shadow-sm)]'
+      }`}
+    >
+      <Icon
+        name="map-pin"
+        size={16}
+        class={area.isPrimary ? 'text-[var(--color-ice-300)]' : 'text-[var(--color-red-600)]'}
+      />
+      <span>
+        {area.name}{showState ? `, ${area.state}` : ''}
+      </span>
+    </li>
+  ))}
+</ul>

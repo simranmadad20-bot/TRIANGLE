@@ -1,0 +1,52 @@
+---
+import { BUSINESS_INFO } from '../config/business';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  heading?: string;
+  body?: string;
+  estimateHref?: string;
+}
+
+const {
+  heading = 'Need Heating or Cooling Service in the Milwaukee Area?',
+  body = 'Call our team directly or prepare an estimate request for your home or commercial property.',
+  estimateHref = '/contact',
+} = Astro.props;
+---
+
+<section class="bg-[var(--color-navy-900)] text-white surface-dark section-pad">
+  <div class="container-page">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-10">
+      <div class="max-w-2xl space-y-2.5">
+        <h2 class="text-[length:var(--text-h2)] font-bold m-0 text-white">
+          {heading}
+        </h2>
+        <p class="text-base sm:text-lg text-[var(--color-ice-100)] m-0">
+          {body}
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+        <Button
+          href={BUSINESS_INFO.phoneHref}
+          variant="primary"
+          size="lg"
+          class="w-full sm:w-auto"
+        >
+          <Icon name="phone" size={18} />
+          <span>Call {BUSINESS_INFO.phoneDisplay}</span>
+        </Button>
+        <Button
+          href={estimateHref}
+          variant="ghost-light"
+          size="lg"
+          class="w-full sm:w-auto"
+        >
+          <span>{BUSINESS_INFO.estimateCtaLabel}</span>
+          <Icon name="arrow-right" size={18} />
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

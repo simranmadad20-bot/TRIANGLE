@@ -1,0 +1,52 @@
+---
+import type { ServiceIconName } from '../data/services';
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  summary: string;
+  href: string;
+  icon: ServiceIconName;
+  items?: readonly string[];
+}
+
+const { title, summary, href, icon, items = [] } = Astro.props;
+const isCooling = icon === 'snowflake';
+const badgeClass = isCooling
+  ? 'bg-[var(--color-ice-100)] text-[var(--color-ice-600)]'
+  : icon === 'flame'
+    ? 'bg-[var(--color-red-50)] text-[var(--color-red-600)]'
+    : 'bg-[var(--color-ice-100)] text-[var(--color-navy-900)]';
+---
+
+<article class="flex flex-col justify-between bg-white border border-[var(--color-slate-200)] rounded-[var(--radius-card)] p-6 shadow-[var(--shadow-sm)] hover:border-[var(--color-ice-300)] transition-colors duration-150">
+  <div>
+    <div class={`inline-flex items-center justify-center w-11 h-11 rounded-lg mb-4 ${badgeClass}`}>
+      <Icon name={icon} size={22} />
+    </div>
+    <h3 class="text-[length:var(--text-h3)] font-bold m-0 mb-2.5 text-[var(--color-navy-900)]">
+      {title}
+    </h3>
+    <p class="text-sm sm:text-base text-[var(--color-slate-600)] m-0 mb-4 leading-relaxed">
+      {summary}
+    </p>
+    {items.length > 0 && (
+      <ul class="list-none p-0 m-0 mb-5 space-y-1.5 text-sm text-[var(--color-slate-700)]">
+        {items.map((item) => (
+          <li class="flex items-start gap-2">
+            <Icon name="check-circle" size={16} class="mt-0.5 text-[var(--color-ice-600)]" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+
+  <a
+    href={href}
+    class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-navy-900)] hover:text-[var(--color-red-600)] no-underline mt-auto pt-2"
+  >
+    <span>Explore {title}</span>
+    <Icon name="arrow-right" size={16} />
+  </a>
+</article>

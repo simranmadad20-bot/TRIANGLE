@@ -1,0 +1,52 @@
+---
+import { BUSINESS_INFO } from '../config/business';
+
+interface Props {
+  variant?: 'light' | 'dark';
+  showTagline?: boolean;
+}
+
+const { variant = 'light', showTagline = true } = Astro.props;
+const titleColor = variant === 'dark' ? 'text-white' : 'text-[var(--color-navy-900)]';
+const subColor = variant === 'dark' ? 'text-[var(--color-ice-200)]' : 'text-[var(--color-slate-600)]';
+---
+
+<!-- Provisional geometric fallback emblem until official owner logo asset is provided -->
+<span class="inline-flex items-center gap-3 shrink-0">
+  <svg
+    width="44"
+    height="44"
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+    class="shrink-0"
+  >
+    <rect width="64" height="64" rx="12" fill={variant === 'dark' ? '#163F70' : '#0F2D52'} />
+    <path
+      d="M32 11L53 49H11L32 11Z"
+      stroke="#FFFFFF"
+      stroke-width="3.2"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M27.2 42.5C24.2 42.5 22 40.1 22 37.3C22 34.2 25.4 31.6 26.5 28C28.8 29.8 31 32.5 31 36.2C31 39.8 29.3 42.5 27.2 42.5Z"
+      fill="#C81E2B"
+    />
+    <path
+      d="M39.5 28V41.5M34 31.2L45 38.3M45 31.2L34 38.3"
+      stroke="#93C5FD"
+      stroke-width="2.3"
+      stroke-linecap="round"
+    />
+  </svg>
+  <span class="flex flex-col leading-tight">
+    <span class={`font-[family-name:var(--font-heading)] text-sm sm:text-base xl:text-lg font-bold tracking-tight whitespace-nowrap ${titleColor}`}>
+      {BUSINESS_INFO.name}
+    </span>
+    {showTagline && (
+      <span class={`text-[11px] xl:text-xs font-medium tracking-wide whitespace-nowrap ${subColor}`}>
+        {BUSINESS_INFO.tagline}
+      </span>
+    )}
+  </span>
+</span>

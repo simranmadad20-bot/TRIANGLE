@@ -1,0 +1,51 @@
+---
+import { BUSINESS_INFO } from '../config/business';
+import Breadcrumb, { type BreadcrumbItem } from './Breadcrumb.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  breadcrumbs: readonly BreadcrumbItem[];
+  estimateHref?: string;
+  eyebrow?: string;
+}
+
+const {
+  title,
+  description,
+  breadcrumbs,
+  estimateHref = '/contact',
+  eyebrow,
+} = Astro.props;
+---
+
+<section class="bg-gradient-to-b from-[var(--color-ice-50)] to-white border-b border-[var(--color-slate-200)] py-10 sm:py-12 lg:py-14">
+  <div class="container-page">
+    <Breadcrumb items={breadcrumbs} />
+    <div class="max-w-3xl space-y-4">
+      {eyebrow && (
+        <p class="m-0 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[var(--color-red-600)]">
+          {eyebrow}
+        </p>
+      )}
+      <h1 class="text-[length:var(--text-h1)] font-extrabold leading-[1.15] m-0 text-[var(--color-navy-900)]">
+        {title}
+      </h1>
+      <p class="text-[length:var(--text-lead)] text-[var(--color-slate-700)] m-0 max-w-prose">
+        {description}
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
+        <Button href={BUSINESS_INFO.phoneHref} variant="primary" size="md" class="w-full sm:w-auto">
+          <Icon name="phone" size={17} />
+          <span>Call {BUSINESS_INFO.phoneDisplay}</span>
+        </Button>
+        <Button href={estimateHref} variant="secondary" size="md" class="w-full sm:w-auto">
+          <span>{BUSINESS_INFO.estimateCtaLabel}</span>
+          <Icon name="arrow-right" size={16} />
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

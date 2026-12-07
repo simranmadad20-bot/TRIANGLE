@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import { BUSINESS_INFO } from '../config/business';
+
+const seoTitle = 'Privacy Notice | Triangle Heating & Cooling';
+const seoDescription =
+  'Learn how the Triangle Heating & Cooling website handles estimate request form entries through client-side Gmail and email handoff without backend storage.';
+---
+
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath="/privacy">
+  <PageHero
+    eyebrow="Site Practices"
+    title="Privacy Notice"
+    description="A plain-language explanation of how information entered on this website is handled."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Privacy Notice' },
+    ]}
+  />
+
+  <section class="section-pad bg-white">
+    <div class="container-page">
+      <div class="max-w-prose space-y-6 text-[var(--color-slate-700)]">
+        <section class="space-y-2">
+          <h2 class="text-[length:var(--text-h2)] font-bold m-0">1. Estimate Request Form &amp; Email Handoff</h2>
+          <p class="m-0">
+            When you complete the estimate request form on our <a href="/contact" class="font-semibold text-[var(--color-navy-900)] underline">Contact Us</a> page, the website gathers the details you type (such as your name, email address, phone number, property type, requested service, preferred contact method, optional preferred time, optional service address, and project notes).
+          </p>
+          <p class="m-0">
+            This website is a static site without a backend form database. Clicking submit formats your entered details inside your browser and opens a prefilled draft in Gmail compose (or provides a <code>mailto:</code> link for your default email application).
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-[length:var(--text-h2)] font-bold m-0">2. No Server Storage or Automatic Submission</h2>
+          <p class="m-0">
+            Your message is <strong>not</strong> stored on a web server, saved to a database, or automatically transmitted by this website. Nothing is sent until you review the prefilled draft and press <strong>Send</strong> inside Gmail or your chosen email program.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-[length:var(--text-h2)] font-bold m-0">3. Third-Party Email Services</h2>
+          <p class="m-0">
+            If you choose to launch Gmail compose or another email client, your use of that email service is governed by that provider’s own terms and privacy practices. Please avoid entering sensitive personal, payment, or confidential account information in the estimate form.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-[length:var(--text-h2)] font-bold m-0">4. Direct Phone Contact</h2>
+          <p class="m-0">
+            If you prefer not to use an online email handoff, you can reach {BUSINESS_INFO.name} directly by calling{' '}
+            <a href={BUSINESS_INFO.phoneHref} class="font-semibold text-[var(--color-navy-900)] underline">
+              {BUSINESS_INFO.phoneDisplay}
+            </a>{' '}
+            or writing to {BUSINESS_INFO.address.formatted}.
+          </p>
+        </section>
+
+        <div class="pt-2">
+          <Button href="/contact" variant="secondary" size="md">
+            Return to Contact &amp; Estimate Form
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
